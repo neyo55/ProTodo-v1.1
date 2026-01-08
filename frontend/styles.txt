@@ -1,0 +1,302 @@
+/* style.css - ProTodo v1.1 Polished */
+
+:root {
+    --primary: #4F46E5;
+    --primary-hover: #4338ca;
+    --danger: #EF4444;
+    --success: #10B981;
+    --warning: #F59E0B;
+    --bg: #F3F4F6;
+    --card-bg: #FFFFFF;
+    --text-main: #111827;
+    --text-muted: #6B7280;
+    --border: #E5E7EB;
+}
+
+/* DARK MODE VARS */
+body.dark-mode {
+    --bg: #111827;
+    --card-bg: #1F2937;
+    --text-main: #F9FAFB;
+    --text-muted: #9CA3AF;
+    --border: #374151;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background-color: var(--bg);
+    color: var(--text-main);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    line-height: 1.5;
+}
+
+/* === AUTH PAGES (Login/Signup) === */
+.auth-section {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex: 1; /* Takes full height */
+    padding: 20px;
+}
+
+.auth-container {
+    width: 100%;
+    max-width: 400px; /* FIXED: Prevents stretching */
+    background: var(--card-bg);
+    padding: 2.5rem;
+    border-radius: 12px;
+    box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1), 0 2px 4px -1px rgba(0,0,0,0.06);
+    text-align: center;
+}
+
+.auth-container h1 { color: var(--primary); margin-bottom: 0.5rem; }
+.auth-container h2 { font-size: 1.25rem; color: var(--text-muted); margin-bottom: 1.5rem; font-weight: normal; }
+
+/* Password Toggle Wrapper */
+.password-wrapper {
+    position: relative; /* CRITICAL for eye icon placement */
+    width: 100%;
+}
+.password-wrapper input {
+    width: 100%;
+    padding-right: 40px; /* Make room for eye icon */
+}
+.toggle-password {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: var(--text-muted);
+    padding: 5px;
+}
+
+/* === APP LAYOUT === */
+.app-wrapper {
+    width: 100%;
+    max-width: 800px;
+    margin: 40px auto;
+    background: var(--card-bg);
+    border-radius: 12px;
+    box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+/* HEADER */
+.app-header {
+    padding: 1rem 1.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--border);
+    background: #fff;
+}
+.dark-mode .app-header { background: var(--card-bg); }
+
+.user-welcome {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+.avatar-img {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid var(--border);
+}
+
+.header-actions { display: flex; gap: 8px; }
+.header-actions button {
+    background: transparent;
+    border: 1px solid transparent;
+    color: var(--text-muted);
+    padding: 8px;
+    border-radius: 8px;
+    transition: all 0.2s;
+}
+.header-actions button:hover { background: var(--bg); color: var(--primary); }
+.header-actions button.danger:hover { background: #FEF2F2; color: var(--danger); }
+
+/* TABS */
+.tabs { display: flex; border-bottom: 1px solid var(--border); background: #F9FAFB; }
+.dark-mode .tabs { background: #111827; }
+.tabs button {
+    flex: 1;
+    padding: 1rem;
+    background: transparent;
+    border: none;
+    border-bottom: 2px solid transparent;
+    color: var(--text-muted);
+    font-weight: 500;
+}
+.tabs button.active {
+    color: var(--primary);
+    border-bottom-color: var(--primary);
+    background: var(--card-bg);
+}
+
+/* FORMS & INPUTS */
+.add-todo-card { padding: 1.5rem; border-bottom: 1px solid var(--border); }
+
+input, select, textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: var(--card-bg);
+    color: var(--text-main);
+    font-size: 0.95rem;
+    margin-bottom: 10px;
+    outline: none;
+}
+input:focus, select:focus, textarea:focus { border-color: var(--primary); ring: 2px solid var(--primary); }
+
+.options-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr;
+    gap: 10px;
+}
+
+button.primary-btn {
+    width: 100%;
+    background: var(--primary);
+    color: white;
+    padding: 10px;
+    border: none;
+    border-radius: 6px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 10px;
+}
+button.primary-btn:hover { background: var(--primary-hover); }
+
+/* CONTROLS BAR */
+.controls-bar {
+    padding: 0.75rem 1.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #F9FAFB;
+    border-bottom: 1px solid var(--border);
+}
+.dark-mode .controls-bar { background: #111827; }
+
+.bulk-wrapper { display: flex; align-items: center; gap: 10px; font-size: 0.9rem; }
+
+/* TODO LIST ITEMS - FIXED ALIGNMENT */
+#todo-list { list-style: none; padding: 0; }
+
+.todo-item {
+    display: flex;
+    align-items: flex-start; /* Aligns items to top so multi-line text looks good */
+    padding: 1.25rem 1.5rem;
+    border-bottom: 1px solid var(--border);
+    gap: 15px; /* Consistent gap between checkbox and text */
+    background: var(--card-bg);
+    transition: background 0.2s;
+}
+
+.todo-item:hover { background: #F9FAFB; }
+.dark-mode .todo-item:hover { background: #1F2937; }
+
+/* Fixed width for checkbox area to prevent shifting */
+.checkbox-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    padding-top: 4px; /* Align with first line of text */
+}
+.todo-check { width: 18px; height: 18px; cursor: pointer; }
+
+/* Content takes remaining space */
+.todo-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.todo-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+}
+
+.todo-title {
+    font-weight: 500;
+    font-size: 1rem;
+    color: var(--text-main);
+    line-height: 1.4;
+}
+
+.todo-notes {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    font-style: italic;
+    margin-top: 2px;
+}
+
+.todo-meta {
+    display: flex;
+    gap: 10px;
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    margin-top: 6px;
+    align-items: center;
+}
+
+/* Badges */
+.badge { padding: 2px 6px; border-radius: 4px; font-weight: 600; text-transform: uppercase; font-size: 0.7rem; }
+.badge-category { background: #EEF2FF; color: var(--primary); }
+.badge-priority.low { background: #ECFDF5; color: #059669; }
+.badge-priority.medium { background: #FFFBEB; color: #D97706; }
+.badge-priority.high { background: #FEF2F2; color: #DC2626; }
+
+/* Action Buttons */
+.todo-actions {
+    display: flex;
+    gap: 5px;
+    margin-left: 10px;
+}
+.action-btn {
+    background: transparent;
+    border: none;
+    color: #9CA3AF;
+    cursor: pointer;
+    padding: 5px;
+    border-radius: 4px;
+}
+.action-btn:hover { background: #F3F4F6; color: var(--primary); }
+.action-btn.delete-btn:hover { background: #FEF2F2; color: var(--danger); }
+
+/* DASHBOARD & PROFILE */
+.stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; padding: 1.5rem; }
+.stat-card { background: var(--bg); padding: 1rem; text-align: center; border-radius: 8px; border: 1px solid var(--border); }
+.stat-card span { display: block; font-size: 1.8rem; font-weight: 700; margin-top: 5px; }
+.chart-container { display: flex; justify-content: center; padding-bottom: 2rem; }
+
+.profile-container { padding: 2rem; max-width: 500px; margin: 0 auto; }
+.avatar-large { width: 80px; height: 80px; border-radius: 50%; margin: 0 auto 10px; display: block; border: 3px solid var(--primary); }
+
+/* FOOTER */
+footer { text-align: center; padding: 2rem; color: var(--text-muted); font-size: 0.9rem; margin-top: auto; }
+.hidden { display: none !important; }
+
+/* MOBILE RESPONSIVE */
+@media (max-width: 600px) {
+    .options-grid { grid-template-columns: 1fr; }
+    .todo-item { padding: 1rem; }
+    .auth-container { padding: 1.5rem; }
+}

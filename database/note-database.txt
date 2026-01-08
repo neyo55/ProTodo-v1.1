@@ -1,0 +1,52 @@
+# To install a translator to talk to MySQL (pymysql) or (mysqlclient)
+pip install pymysql cryptography
+
+# Login to MySQL
+sudo mysql
+
+# Login to MySQL 
+mysql -u root -p
+
+
+# Create a database
+
+-- Create the database
+CREATE DATABASE protodo_db;
+
+-- Create a dedicated user (optional if you already have one)
+CREATE USER 'protodo_user'@'localhost' IDENTIFIED BY 'computer123';
+
+-- Grant permissions
+GRANT ALL PRIVILEGES ON protodo_db.* TO 'protodo_user'@'localhost';
+FLUSH PRIVILEGES;
+EXIT;
+
+
+# Command to add more table to the database
+USE protodo_db;
+
+-- 1. Add Phone Number and Timezone to Users
+ALTER TABLE user ADD COLUMN phone VARCHAR(20) DEFAULT NULL;
+ALTER TABLE user ADD COLUMN timezone VARCHAR(50) DEFAULT 'Africa/Lagos';
+
+-- 2. Increase Password Hash length (Just in case, good practice)
+ALTER TABLE user MODIFY COLUMN password_hash VARCHAR(255);
+
+-- 3. Add Reminder Timing to Todos
+ALTER TABLE todo ADD COLUMN reminder_minutes INT DEFAULT 30;
+
+-- 4. Verify the changes
+DESCRIBE user;
+DESCRIBE todo;
+
+EXIT;
+
+
+
+
+# Command to login to the root user in MySQL on ubuntu server
+sudo mysql -u root -ppassword
+
+
+I want command to login to the protodo_db
+I want command to view the content in protodo_db
